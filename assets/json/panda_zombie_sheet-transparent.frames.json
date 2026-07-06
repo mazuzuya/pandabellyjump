@@ -1,0 +1,87 @@
+{
+  "image": "/generated-assets/panda_zombie_sheet-transparent.webp",
+  "grid": {
+    "cols": 2,
+    "rows": 2,
+    "frameWidth": 320,
+    "frameHeight": 320
+  },
+  "frames": [
+    {
+      "name": "crouch",
+      "source": {
+        "x": 56,
+        "y": 56,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 69,
+        "y": 136,
+        "w": 282,
+        "h": 249
+      },
+      "anchor": {
+        "x": 210,
+        "y": 384
+      }
+    },
+    {
+      "name": "spring",
+      "source": {
+        "x": 440,
+        "y": 56,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 422,
+        "y": 53,
+        "w": 309,
+        "h": 327
+      },
+      "anchor": {
+        "x": 577,
+        "y": 379
+      }
+    },
+    {
+      "name": "float",
+      "source": {
+        "x": 56,
+        "y": 440,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 63,
+        "y": 440,
+        "w": 280,
+        "h": 287
+      },
+      "anchor": {
+        "x": 203,
+        "y": 726
+      }
+    },
+    {
+      "name": "land",
+      "source": {
+        "x": 440,
+        "y": 440,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 421,
+        "y": 490,
+        "w": 325,
+        "h": 275
+      },
+      "anchor": {
+        "x": 584,
+        "y": 764
+      }
+    }
+  ]
+}

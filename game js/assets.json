@@ -1,0 +1,22 @@
+{
+  "BAMBOO_GROVE_BG": "/generated-assets/bamboo_grove_bg.webp",
+  "PANDA_BOUNCE_SHEET": "/generated-assets/panda_bounce_sheet-transparent.webp",
+  "BOUNCE_OBJECT_ATLAS": "/generated-assets/bounce_object_atlas-transparent.webp",
+  "BAMBOO_PERCH": "/generated-assets/bamboo_perch-transparent.webp",
+  "LEVEL_BG_3": "/generated-assets/level_bg_3.webp",
+  "LEVEL_BG_5": "/generated-assets/level_bg_5.webp",
+  "LEVEL_BG_1": "/generated-assets/level_bg_1.webp",
+  "LEVEL_BG_2": "/generated-assets/level_bg_2.webp",
+  "LEVEL_BG_4": "/generated-assets/level_bg_4.webp",
+  "LEVEL_BG_6": "/generated-assets/level_bg_6.webp",
+  "LEVEL_BG_8": "/generated-assets/level_bg_8.webp",
+  "LEVEL_BG_9": "/generated-assets/level_bg_9.webp",
+  "LEVEL_BG_10": "/generated-assets/level_bg_10.webp",
+  "LEVEL_BG_7": "/generated-assets/level_bg_7.webp",
+  "LEVEL_ENEMY_ATLAS": "/generated-assets/level_enemy_atlas-transparent.webp",
+  "LEVEL_PLATFORM_ATLAS": "/generated-assets/level_platform_atlas-transparent.webp",
+  "PANDA_SKINS_B_SHEET": "/generated-assets/panda_skins_b_sheet-transparent.webp",
+  "PANDA_SKINS_A_SHEET": "/generated-assets/panda_skins_a_sheet-transparent.webp",
+  "PANDA_SKINS_C_SHEET": "/generated-assets/panda_skins_c_sheet-transparent.webp",
+  "PANDA_ZOMBIE_SHEET": "/generated-assets/panda_zombie_sheet-transparent.webp"
+}

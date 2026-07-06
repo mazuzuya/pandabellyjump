@@ -1,0 +1,87 @@
+{
+  "image": "/generated-assets/bounce_object_atlas-transparent.webp",
+  "grid": {
+    "cols": 2,
+    "rows": 2,
+    "frameWidth": 320,
+    "frameHeight": 320
+  },
+  "frames": [
+    {
+      "name": "golden_shoot",
+      "source": {
+        "x": 56,
+        "y": 56,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 92,
+        "y": 95,
+        "w": 263,
+        "h": 312
+      },
+      "anchor": {
+        "x": 224,
+        "y": 406
+      }
+    },
+    {
+      "name": "red_wasp",
+      "source": {
+        "x": 440,
+        "y": 56,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 424,
+        "y": 104,
+        "w": 320,
+        "h": 282
+      },
+      "anchor": {
+        "x": 584,
+        "y": 385
+      }
+    },
+    {
+      "name": "leaf_burst",
+      "source": {
+        "x": 56,
+        "y": 440,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 79,
+        "y": 443,
+        "w": 287,
+        "h": 269
+      },
+      "anchor": {
+        "x": 223,
+        "y": 711
+      }
+    },
+    {
+      "name": "mist_puff",
+      "source": {
+        "x": 440,
+        "y": 440,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 442,
+        "y": 459,
+        "w": 301,
+        "h": 278
+      },
+      "anchor": {
+        "x": 593,
+        "y": 736
+      }
+    }
+  ]
+}

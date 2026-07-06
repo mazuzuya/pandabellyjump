@@ -1,0 +1,106 @@
+{
+  "image": "/generated-assets/level_enemy_atlas-transparent.webp",
+  "grid": {
+    "cols": 3,
+    "rows": 2,
+    "frameWidth": 320,
+    "frameHeight": 320
+  },
+  "frames": [
+    {
+      "name": "wasp",
+      "source": {
+        "x": 56,
+        "y": 56,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 73,
+        "y": 46,
+        "w": 331,
+        "h": 324
+      },
+      "anchor": {
+        "x": 239,
+        "y": 369
+      }
+    },
+    {
+      "name": "beetle",
+      "source": {
+        "x": 440,
+        "y": 56,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 440,
+        "y": 90,
+        "w": 330,
+        "h": 281
+      },
+      "anchor": {
+        "x": 605,
+        "y": 370
+      }
+    },
+    {
+      "name": "thorn_orb",
+      "source": {
+        "x": 824,
+        "y": 56,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 818,
+        "y": 57,
+        "w": 336,
+        "h": 334
+      },
+      "anchor": {
+        "x": 986,
+        "y": 390
+      }
+    },
+    {
+      "name": "moth",
+      "source": {
+        "x": 248,
+        "y": 440,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 176,
+        "y": 434,
+        "w": 347,
+        "h": 318
+      },
+      "anchor": {
+        "x": 350,
+        "y": 751
+      }
+    },
+    {
+      "name": "spike_bamboo",
+      "source": {
+        "x": 632,
+        "y": 440,
+        "w": 320,
+        "h": 320
+      },
+      "content": {
+        "x": 594,
+        "y": 439,
+        "w": 413,
+        "h": 297
+      },
+      "anchor": {
+        "x": 801,
+        "y": 735
+      }
+    }
+  ]
+}

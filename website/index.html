@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panda Belly Jump</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #0D241F;
+      color: #FFF9DB;
+      overflow-x: hidden;
+    }
+
+    /* ── animated bamboo bg ── */
+    .bamboo-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .bamboo-stalk {
+      position: absolute; bottom: -60px;
+      width: 6px; border-radius: 999px;
+      background: linear-gradient(to top, #2d6a4f 0%, #52b788 60%, #95d5b2 100%);
+      animation: sway ease-in-out infinite alternate;
+    }
+    .bamboo-stalk::after {
+      content: ''; position: absolute;
+      top: 12px; left: -5px; width: 16px; height: 6px;
+      background: #40916c; border-radius: 2px;
+      transform: rotate(-15deg);
+    }
+    .bamboo-stalk::before {
+      content: ''; position: absolute;
+      top: 28px; right: -5px; width: 14px; height: 5px;
+      background: #40916c; border-radius: 2px;
+      transform: rotate(12deg);
+    }
+    @keyframes sway {
+      0% { transform: rotate(-1deg); }
+      100% { transform: rotate(1.5deg); }
+    }
+
+    /* ── floating particles ── */
+    .particle {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0); opacity: 0; }
+      10% { opacity: 0.7; }
+      80% { opacity: 0.3; }
+      100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+    }
+
+    /* ── content ── */
+    .container { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* ── hero ── */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 40px 20px;
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .logo {
+      width: clamp(140px, 28vw, 240px);
+      animation: logoBounce 2s ease-in-out infinite;
+      filter: drop-shadow(0 6px 20px rgba(167, 255, 118, 0.25));
+    }
+    @keyframes logoBounce {
+      0%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-14px); }
+      50% { transform: translateY(0); }
+      70% { transform: translateY(-6px); }
+    }
+    .title {
+      font-size: clamp(2.4rem, 8vw, 5.2rem);
+      font-weight: 900; letter-spacing: -2px; line-height: 0.95;
+      margin-top: 16px;
+      background: linear-gradient(135deg, #A7FF76, #FFE070, #FFD700);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+      background-size: 200% 200%;
+    }
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .subtitle {
+      font-size: 1.15rem; font-weight: 700;
+      color: #a7d69e; margin-top: 8px; letter-spacing: 1px;
+    }
+    .badges {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 20px;
+    }
+    .badge {
+      background: rgba(255, 249, 219, 0.08);
+      border: 1.5px solid rgba(255, 234, 146, 0.35);
+      border-radius: 999px; padding: 6px 16px;
+      font-size: 0.8rem; font-weight: 700; color: #FFEA92;
+      backdrop-filter: blur(6px);
+      animation: badgePop 0.5s ease backwards;
+    }
+    .badge:nth-child(1) { animation-delay: 0.3s; }
+    .badge:nth-child(2) { animation-delay: 0.45s; }
+    .badge:nth-child(3) { animation-delay: 0.6s; }
+    .badge:nth-child(4) { animation-delay: 0.75s; }
+    @keyframes badgePop {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ── sections ── */
+    section { padding: 80px 0; }
+    .section-title {
+      font-size: 2.2rem; font-weight: 900; text-align: center;
+      letter-spacing: -1px; margin-bottom: 40px;
+    }
+    .section-title span {
+      background: linear-gradient(135deg, #A7FF76, #FFE070);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── features grid ── */
+    .features {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .feature-card {
+      background: rgba(255, 249, 219, 0.04);
+      border: 1.5px solid rgba(255, 234, 146, 0.15);
+      border-radius: 20px; padding: 28px 22px; text-align: center;
+      transition: all 0.3s ease;
+      animation: cardIn 0.6s ease backwards;
+      position: relative; overflow: hidden;
+    }
+    .feature-card:hover {
+      border-color: rgba(167, 255, 118, 0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(167, 255, 118, 0.12);
+    }
+    .feature-card:nth-child(1) { animation-delay: 0.1s; }
+    .feature-card:nth-child(2) { animation-delay: 0.2s; }
+    .feature-card:nth-child(3) { animation-delay: 0.3s; }
+    .feature-card:nth-child(4) { animation-delay: 0.4s; }
+    .feature-card:nth-child(5) { animation-delay: 0.5s; }
+    .feature-card:nth-child(6) { animation-delay: 0.6s; }
+    .feature-card:nth-child(7) { animation-delay: 0.7s; }
+    .feature-card:nth-child(8) { animation-delay: 0.8s; }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .feature-icon {
+      font-size: 2.6rem; margin-bottom: 12px; display: block;
+    }
+    .feature-card h3 {
+      font-size: 1.15rem; font-weight: 900; margin-bottom: 6px; color: #FFEA92;
+    }
+    .feature-card p {
+      font-size: 0.85rem; color: #b8d6b0; line-height: 1.5;
+    }
+    .feature-card .rarity-tag {
+      position: absolute; top: 10px; right: 10px;
+      font-size: 0.6rem; font-weight: 900;
+      padding: 2px 8px; border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .tag-rare { background: #518BF7; color: #fff; }
+    .tag-epic { background: #A855F7; color: #fff; }
+    .tag-legend { background: #FFD700; color: #1a1a2e; }
+    .tag-super {
+      background: linear-gradient(90deg, #f44, #f90, #0d4, #09f, #a0f, #f44);
+      color: #fff; background-size: 300% 100%;
+      animation: rainbowShift 2s linear infinite;
+    }
+    @keyframes rainbowShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    /* ── hero banner ── */
+    .hero-banner {
+      width: 100%; max-width: 700px; margin: 24px auto 0;
+      border-radius: 24px; overflow: hidden;
+      border: 2px solid rgba(255, 234, 146, 0.25);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 1s ease 0.3s backwards;
+    }
+    .hero-banner img { width: 100%; display: block; }
+
+    /* ── skin showcase ── */
+    .skin-grid {
+      display: grid; gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    }
+    .skin-item {
+      background: rgba(255, 249, 219, 0.03);
+      border: 1.5px solid rgba(255, 234, 146, 0.12);
+      border-radius: 16px; padding: 16px 12px; text-align: center;
+      transition: all 0.2s ease;
+    }
+    .skin-item:hover {
+      border-color: rgba(255, 234, 146, 0.4);
+      background: rgba(255, 249, 219, 0.06);
+    }
+    .skin-circle {
+      width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+    }
+    .skin-item h4 { font-size: 0.9rem; font-weight: 900; color: #FFEA92; }
+    .skin-item small { font-size: 0.7rem; color: #a7d69e; }
+
+    /* ── download cta ── */
+    .cta-section {
+      text-align: center; padding: 60px 20px;
+    }
+    .cta-btn {
+      display: inline-block; padding: 14px 40px;
+      background: linear-gradient(135deg, #FFF270, #FFD700);
+      color: #1a382f; border-radius: 999px;
+      font-size: 1.1rem; font-weight: 900; text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 30px rgba(255, 242, 112, 0.3);
+    }
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 40px rgba(255, 242, 112, 0.45);
+    }
+
+    .platform-links {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 24px;
+    }
+    .platform-link {
+      padding: 10px 24px; border-radius: 12px;
+      border: 1.5px solid rgba(255, 234, 146, 0.3);
+      background: rgba(255, 249, 219, 0.05);
+      color: #FFEA92; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+      transition: all 0.2s ease; display: flex; align-items: center; gap: 8px;
+    }
+    .platform-link:hover {
+      background: rgba(255, 249, 219, 0.12);
+      border-color: rgba(167, 255, 118, 0.5);
+    }
+
+    /* ── parallax section ── */
+    .parallax-strip {
+      position: relative; width: 100%; height: 180px;
+      overflow: hidden; margin: 60px 0;
+    }
+    .parallax-inner {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(167, 255, 118, 0.06) 0%,
+        rgba(0, 0, 0, 0) 40%,
+        rgba(255, 112, 78, 0.06) 100%
+      );
+    }
+
+    /* ── footer ── */
+    footer {
+      text-align: center; padding: 40px 20px;
+      color: rgba(255, 249, 219, 0.45); font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- bamboo bg anim -->
+  <div class="bamboo-bg" id="bambooBg"></div>
+  <div id="particles"></div>
+
+  <!-- ── hero ── -->
+  <div class="container">
+    <div class="hero">
+      <img
+        class="logo"
+        src="../assets/images/logo.png"
+        alt="Panda Belly Jump Logo"
+        onerror="this.style.display='none';const f=document.createElement('div');f.style.cssText='width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;font-size:3rem;margin:0 auto';f.innerHTML='🐼';this.parentNode.insertBefore(f,this)"
+      >
+      <h1 class="title">Panda Belly Jump</h1>
+      <p class="subtitle">Bounce · Collect · Evolve</p>
+      <div class="badges">
+        <span class="badge">10 Levels</span>
+        <span class="badge">11 Skins</span>
+        <span class="badge">5 Enemies</span>
+        <span class="badge">Endless Run</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── about ── -->
+  <div class="container">
+    <section>
+      <h2 class="section-title"><span>What is Panda Belly Jump?</span></h2>
+      <p style="text-align:center;max-width:620px;margin:0 auto;line-height:1.8;color:#c4e0be;font-size:1rem;">
+        A fast-paced vertical bounce game built with <strong style="color:#FFEA92;">Flame Engine</strong>.
+        Control a panda bouncing from platform to platform, collecting bamboo shoots
+        while a deadly mist rises from below. Unlock unique skins, unleash special
+        skills, and climb through 10 gorgeous hand-crafted levels.
+      </p>
+    </section>
+
+    <!-- ── feature grid ── -->
+    <section>
+      <h2 class="section-title"><span>Game Features</span></h2>
+      <div class="features">
+        <div class="feature-card">
+          <span class="feature-icon">🎋</span>
+          <h3>Endless Bounce</h3>
+          <p>Procedurally generated platforms keep every run fresh. No two games are the same.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">⚡</span>
+          <h3>Unique Skills</h3>
+          <p>Each panda skin has a charged special ability &mdash; shields, dashes, magnet pulls and more.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🦋</span>
+          <h3>10 Beautiful Levels</h3>
+          <p>Emerald, Rain, Gold, Moon, Sakura, Storm, Thorn, Temple, Frost, Ember &mdash; each with unique art &amp; music.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">👾</span>
+          <h3>5 Enemy Types</h3>
+          <p>Wasps, beetles, moths, thorn orbs and spike bamboo patrol the platforms.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💚</span>
+          <h3>Combo System</h3>
+          <p>Chain bamboo pickups to multiply your score. Max out at &times;9 &mdash; keep the streak alive!</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🛡️</span>
+          <h3>Power Pickups</h3>
+          <p>Collect rockets, shields and hearts scattered across platforms for clutch saves.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🏪</span>
+          <h3>Panda Shop</h3>
+          <p>Spend bamboo coins on HP upgrades, full-skill boosts, and 11 epic skins.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🌫️</span>
+          <h3>Rising Mist</h3>
+          <p>A deadly fog chases you upward. Stay above it or face the end of your run.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── skins ── -->
+    <section>
+      <h2 class="section-title"><span>Panda Skins &amp; Rarities</span></h2>
+      <div class="skin-grid">
+        <div class="skin-item">
+          <div class="skin-circle" style="background:rgba(255,249,219,0.1);">🐼</div>
+          <h4>Classic</h4>
+          <small>Balance &middot; Leaf Shield</small>
+        </div>
+        <div class="skin-item" style="position:relative;">
+          <span class="rarity-tag tag-rare">RARE</span>
+          <div class="skin-circle" style="background:rgba(81,139,247,0.15);">🌱</div>
+          <h4>Sprout</h4>
+          <small>+Wide &middot; Root Calm</small>
+        </div>
+        <div class="skin-item" style="position:relative;">
+          <span class="rarity-tag tag-rare">RARE</span>
+          <div class="skin-circle" style="background:rgba(81,139,247,0.15);">🧡</div>
+          <h4>Ginger</h4>
+          <small>+Score &middot; Snack Rush</small>
+        </div>
+        <div class="skin-item" style="position:relative;">
+          <span class="rarity-tag tag-rare">RARE</span>
+          <div class="skin-circle" style="background:rgba(81,139,247,0.15);">🥷</div>
+          <h4>Ninja</h4>
+          <small>+Speed &middot; Shadow Dash</small>
+        </div>
+        <div class="skin-item" style="position:relative;">
+          <span class="rarity-tag tag-epic">EPIC</span>
+          <div class="skin-circle" style="background:rgba(168,85,247,0.15);">🌙</div>
+          <h4>Moon</h4>
+          <small>Slow Mist &middot; Moon Bubble</small>
+        </div>
+        <div class="skin-item" style="position:relative;">
+          <span class="rarity-tag tag-epic">EPIC</span>
+          <div class="skin-circle" style="background:rgba(168,85,247,0.15);">🌸</div>
+          <h4>Blossom</h4>
+          <small>+Combo &middot; Petal Magnet</small>
+        </div>
+        <div class="skin-item" style="position:relative;">
+          <span class="rarity-tag tag-epic">EPIC</span>
+          <div class="skin-circle" style="background:rgba(168,85,247,0.15);">⛈️</div>
+          <h4>Storm</h4>
+          <small>+Charge &middot; Thunder Pop</small>
+        </div>
+        <div class="skin-item" style="position:relative;">
+          <span class="rarity-tag tag-epic">EPIC</span>
+          <div class="skin-circle" style="background:rgba(168,85,247,0.15);">🪨</div>
+          <h4>Moss</h4>
+          <small>+Landing &middot; Grow Perch</small>
+        </div>
+        <div class="skin-item" style="position:relative;">
+          <span class="rarity-tag tag-legend">LEGEND</span>
+          <div class="skin-circle" style="background:rgba(255,215,0,0.15);">👑</div>
+          <h4>Royal</h4>
+          <small>+Royal &middot; Golden Combo</small>
+        </div>
+        <div class="skin-item" style="position:relative;">
+          <span class="rarity-tag tag-legend">LEGEND</span>
+          <div class="skin-circle" style="background:rgba(255,215,0,0.15);">🔥</div>
+          <h4>Fire</h4>
+          <small>+Jump &middot; Ember Wave</small>
+        </div>
+        <div class="skin-item" style="position:relative;">
+          <span class="rarity-tag tag-super">SUPER</span>
+          <div class="skin-circle" style="background:rgba(255,255,255,0.08);">🧟</div>
+          <h4>Zombie</h4>
+          <small>Free Revive &middot; Grave Bounce</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── tech stack ── -->
+    <section>
+      <h2 class="section-title"><span>Built With</span></h2>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+        <span style="background:rgba(255,249,219,0.06);border:1.5px solid rgba(255,234,146,0.2);padding:8px 20px;border-radius:999px;font-weight:700;font-size:0.9rem;">Flutter</span>
+        <span style="background:rgba(255,249,219,0.06);border:1.5px solid rgba(255,234,146,0.2);padding:8px 20px;border-radius:999px;font-weight:700;font-size:0.9rem;">Flame Engine</span>
+        <span style="background:rgba(255,249,219,0.06);border:1.5px solid rgba(255,234,146,0.2);padding:8px 20px;border-radius:999px;font-weight:700;font-size:0.9rem;">Dart</span>
+        <span style="background:rgba(255,249,219,0.06);border:1.5px solid rgba(255,234,146,0.2);padding:8px 20px;border-radius:999px;font-weight:700;font-size:0.9rem;">Android</span>
+        <span style="background:rgba(255,249,219,0.06);border:1.5px solid rgba(255,234,146,0.2);padding:8px 20px;border-radius:999px;font-weight:700;font-size:0.9rem;">iOS</span>
+        <span style="background:rgba(255,249,219,0.06);border:1.5px solid rgba(255,234,146,0.2);padding:8px 20px;border-radius:999px;font-weight:700;font-size:0.9rem;">Web</span>
+      </div>
+    </section>
+
+    <!-- ── cta ── -->
+    <section class="cta-section">
+      <h2 class="section-title"><span>Join the Bounce!</span></h2>
+      <p style="color:#c4e0be;margin-bottom:28px;font-size:1rem;">
+        Coming soon to your favorite platform.
+      </p>
+      <a class="cta-btn" href="#">Get Panda Belly Jump</a>
+      <div class="platform-links">
+        <a class="platform-link" href="#">🤖 Google Play</a>
+        <a class="platform-link" href="#">🍎 App Store</a>
+        <a class="platform-link" href="#">🖥️ Web Version</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- parallax strip -->
+  <div class="parallax-strip"><div class="parallax-inner"></div></div>
+
+  <footer>
+    &copy; 2026 Panda Belly Jump. All rights reserved.
+  </footer>
+
+  <!-- ── js for bamboo and particles ── -->
+  <script>
+    (function () {
+      var bg = document.getElementById('bambooBg');
+      for (var i = 0; i < 14; i++) {
+        var stalk = document.createElement('div');
+        stalk.className = 'bamboo-stalk';
+        stalk.style.left = (Math.random() * 90 + 3) + '%';
+        stalk.style.height = (Math.random() * 70 + 40) + 'px';
+        stalk.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+        stalk.style.animationDelay = Math.random() * 2 + 's';
+        stalk.style.opacity = (Math.random() * 0.25 + 0.06);
+        bg.appendChild(stalk);
+      }
+
+      var parts = document.getElementById('particles');
+      for (var j = 0; j < 20; j++) {
+        var p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.bottom = Math.random() * 100 + '%';
+        var size = Math.random() * 8 + 3;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        var seed = Math.random();
+        var color = seed < 0.3 ? '167, 255, 118' : seed < 0.6 ? '255, 224, 112' : '255, 215, 0';
+        p.style.background = 'rgba(' + color + ', ' + (Math.random() * 0.4 + 0.2) + ')';
+        p.style.animationDuration = (Math.random() * 8 + 5) + 's';
+        p.style.animationDelay = Math.random() * 7 + 's';
+        parts.appendChild(p);
+      }
+    })();
+  </script>
+
+</body>
+</html>

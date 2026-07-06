@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Panda Belly Jump</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #0D241F;
+      color: #FFF9DB;
+      overflow-x: hidden;
+    }
+
+    /* ── animated bamboo bg ── */
+    .bamboo-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .bamboo-stalk {
+      position: absolute; bottom: -60px;
+      width: 6px; border-radius: 999px;
+      background: linear-gradient(to top, #2d6a4f 0%, #52b788 60%, #95d5b2 100%);
+      animation: sway ease-in-out infinite alternate;
+    }
+    .bamboo-stalk::after {
+      content: ''; position: absolute;
+      top: 12px; left: -5px; width: 16px; height: 6px;
+      background: #40916c; border-radius: 2px;
+      transform: rotate(-15deg);
+    }
+    .bamboo-stalk::before {
+      content: ''; position: absolute;
+      top: 28px; right: -5px; width: 14px; height: 5px;
+      background: #40916c; border-radius: 2px;
+      transform: rotate(12deg);
+    }
+    @keyframes sway {
+      0% { transform: rotate(-1deg); }
+      100% { transform: rotate(1.5deg); }
+    }
+
+    /* ── floating particles ── */
+    .particle {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0); opacity: 0; }
+      10% { opacity: 0.7; }
+      80% { opacity: 0.3; }
+      100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+    }
+
+    .container { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+    /* ── header ── */
+    .header {
+      text-align: center; padding: 50px 20px 30px;
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .header img {
+      width: clamp(80px, 18vw, 140px);
+      filter: drop-shadow(0 4px 16px rgba(167, 255, 118, 0.25));
+      animation: logoBounce 2s ease-in-out infinite;
+    }
+    @keyframes logoBounce {
+      0%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-10px); }
+      50% { transform: translateY(0); }
+      70% { transform: translateY(-4px); }
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 900; letter-spacing: -1px; margin-top: 12px;
+    }
+    .header h1 span {
+      background: linear-gradient(135deg, #A7FF76, #FFE070, #FFD700);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+      background-size: 200% 200%;
+    }
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* ── content card ── */
+    .policy-card {
+      background: rgba(255, 249, 219, 0.04);
+      border: 1.5px solid rgba(255, 234, 146, 0.15);
+      border-radius: 24px; padding: clamp(24px, 5vw, 44px);
+      margin-bottom: 40px;
+      animation: fadeIn 0.8s ease 0.2s backwards;
+    }
+    .policy-card h2 {
+      font-size: 1.5rem; font-weight: 900; color: #FFEA92;
+      margin: 28px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 234, 146, 0.15);
+    }
+    .policy-card h2:first-child { margin-top: 0; }
+    .policy-card h3 {
+      font-size: 1.15rem; font-weight: 900; color: #A7FF76;
+      margin: 22px 0 10px;
+    }
+    .policy-card p {
+      font-size: 0.95rem; color: #c4e0be; line-height: 1.8; margin-bottom: 14px;
+    }
+    .policy-card strong { color: #FFEA92; }
+
+    .highlight-box {
+      background: rgba(167, 255, 118, 0.06);
+      border-left: 3px solid #A7FF76;
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px; margin: 18px 0;
+    }
+    .highlight-box p { margin: 0; color: #b8d6b0; }
+
+    /* ── feature banner ── */
+    .feature-banner {
+      width: 100%; max-width: 800px; margin: 40px auto;
+      border-radius: 20px; overflow: hidden;
+      border: 2px solid rgba(255, 234, 146, 0.2);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 1s ease 0.4s backwards;
+    }
+    .feature-banner img { width: 100%; display: block; }
+
+    /* ── footer ── */
+    footer {
+      text-align: center; padding: 40px 20px 50px;
+      color: rgba(255, 249, 219, 0.4); font-size: 0.8rem;
+    }
+    footer a { color: rgba(167, 255, 118, 0.6); text-decoration: none; }
+    footer a:hover { color: #A7FF76; }
+  </style>
+</head>
+<body>
+
+  <div class="bamboo-bg" id="bambooBg"></div>
+  <div id="particles"></div>
+
+  <div class="container">
+
+    <!-- ── header ── -->
+    <div class="header">
+      <img
+        src="../assets/images/logo.png"
+        alt="Panda Belly Jump Logo"
+        onerror="this.style.display='none'"
+      >
+      <h1><span>Kebijakan Privasi</span></h1>
+      <p style="color:#a7d69e;font-weight:700;font-size:0.95rem;margin-top:6px;">
+        Panda Belly Jump
+      </p>
+    </div>
+
+    <!-- ── inti ── -->
+    <div class="policy-card">
+      <h2>Prinsip Dasar Privasi</h2>
+      <p>
+        <strong>Panda Belly Jump</strong> dirancang semata-mata sebagai sarana hiburan.
+        Kami <strong>TIDAK</strong> mengakses, meminta, menyimpan, ataupun mengirim
+        informasi pribadi Anda ke mana pun. Nihil pengumpulan data—titik.
+      </p>
+
+      <h3>1. Nol Interaksi Data Pribadi</h3>
+      <p>
+        Anda tak akan pernah diminta mengisi form apa pun.
+        Tidak ada kolom nama, email, username, nomor HP, alamat IP, riwayat browsing,
+        apalagi pelacakan GPS. Begitu Anda unduh, langsung main—tanpa registrasi
+        dan tanpa akun.
+      </p>
+
+      <h3>2. Data Hanya Tinggal di HP Anda</h3>
+      <p>
+        Progres permainan (skor, level, preferensi audio) adalah <strong>satu-satunya
+        jejak</strong> yang tersimpan, dan itu pun hanya diam di memori lokal
+        perangkat Anda sendiri. Tidak pernah kami akses, apalagi upload ke cloud.
+      </p>
+
+      <h3>3. Kendali Sepenuhnya di Tangan Anda</h3>
+      <p>
+        Karena riwayat permainan mengendap di hape Anda, Anda berkuasa penuh:
+      </p>
+      <div class="highlight-box">
+        <p>
+          Buka <strong>Pengaturan &rarr; Aplikasi &rarr; Panda Belly Jump &rarr;
+          Bersihkan Data / Cache</strong>, maka seluruh progres lenyap permanen.
+          Atau cukup uninstall — selesai, tanpa meninggalkan residu.
+        </p>
+      </div>
+
+      <h3>4. Bebas Pelacak Pihak Luar</h3>
+      <p>
+        Kami <strong>tidak menyematkan SDK tracker, analytics, iklan, maupun
+        skrip tersembunyi</strong> yang diam-diam mengirimkan data Anda ke server
+        asing. Aplikasi ini murni offline.
+      </p>
+
+      <h3>5. Siapa yang Boleh Main</h3>
+      <p>
+        Game ini ramah untuk pemain berusia <strong>13 tahun ke atas</strong>.
+        Karena sepenuhnya offline dan tanpa olah data pribadi, tak ada celah
+        privasi yang perlu dikhawatirkan—baik untuk remaja maupun orang tua.
+      </p>
+
+      <h3>6. Kirim Pesan ke Kami</h3>
+      <p>
+        Ada keraguan, masukan, atau sekadar ingin ngobrol? Jangan sungkan:
+      </p>
+      <div class="highlight-box">
+        <p>
+          <strong>PT SUBANG SEJAHTERA TEKNOLOGI INFORMASI</strong><br>
+          Email: <a href="mailto:subangsejahtera@subang.id" style="color:#A7FF76;text-decoration:none;">subangsejahtera@subang.id</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ── feature banner ── -->
+    <div class="feature-banner">
+      <img
+        src="../assets/images/feature.png"
+        alt="Panda Belly Jump Features"
+        onerror="this.parentElement.style.display='none'"
+      >
+    </div>
+
+    <footer>
+      &copy; 2026 PT SUBANG SEJAHTERA TEKNOLOGI INFORMASI &mdash;
+      <a href="index.html">Panda Belly Jump</a> &mdash; All rights reserved.
+    </footer>
+  </div>
+
+  <!-- ── background animations ── -->
+  <script>
+    (function () {
+      var bg = document.getElementById('bambooBg');
+      for (var i = 0; i < 10; i++) {
+        var stalk = document.createElement('div');
+        stalk.className = 'bamboo-stalk';
+        stalk.style.left = (Math.random() * 92 + 2) + '%';
+        stalk.style.height = (Math.random() * 60 + 35) + 'px';
+        stalk.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+        stalk.style.animationDelay = Math.random() * 2 + 's';
+        stalk.style.opacity = (Math.random() * 0.2 + 0.05);
+        bg.appendChild(stalk);
+      }
+
+      var parts = document.getElementById('particles');
+      for (var j = 0; j < 16; j++) {
+        var p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.bottom = Math.random() * 100 + '%';
+        var size = Math.random() * 6 + 3;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        var c = Math.random() < 0.5 ? '167, 255, 118' : '255, 224, 112';
+        p.style.background = 'rgba(' + c + ', ' + (Math.random() * 0.35 + 0.15) + ')';
+        p.style.animationDuration = (Math.random() * 8 + 5) + 's';
+        p.style.animationDelay = Math.random() * 7 + 's';
+        parts.appendChild(p);
+      }
+    })();
+  </script>
+
+</body>
+</html>
